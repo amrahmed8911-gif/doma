@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>افتتاح فرع دومة الجندل - طريق الملك عبدالعزيز</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Cairo',sans-serif;
+    background:
+    radial-gradient(circle at top,
+    #9c6b1d 0%,
+    #5a3a12 25%,
+    #2f1d0a 60%,
+    #120d08 100%);
+    color:#fff;
+    overflow-x:hidden;
+    padding:25px;
+    min-height:100vh;
+}
+
+/* خلفية زخرفية */
+body::before{
+    content:"";
+    position:fixed;
+    width:200%;
+    height:200%;
+    top:-50%;
+    right:-50%;
+    background:
+    radial-gradient(circle,#ffffff10 1px,transparent 1px);
+    background-size:35px 35px;
+    animation:bgRotate 40s linear infinite;
+    z-index:-1;
+}
+
+@keyframes bgRotate{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+/* الهيدر */
+.header{
+    text-align:center;
+    background:
+    linear-gradient(
+    135deg,
+    #f4d28c 0%,
+    #b8822a 30%,
+    #7a4a00 70%,
+    #4e2f0f 100%);
+    padding:45px;
+    border-radius:35px;
+    margin-bottom:30px;
+    box-shadow:0 0 50px rgba(212,175,55,.55);
+    animation:fadeDown 1s ease;
+}
+
+@keyframes fadeDown{
+    from{
+        opacity:0;
+        transform:translateY(-40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* دخان المبخرة */
+.smoke{
+    font-size:55px;
+    opacity:.8;
+    animation:smoke 4s ease-in-out infinite;
+}
+
+@keyframes smoke{
+    0%{
+        transform:translateY(10px);
+        opacity:.3;
+    }
+    50%{
+        transform:translateY(-15px);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-35px);
+        opacity:0;
+    }
+}
+
+/* أيقونات الافتتاح والمبخرة */
+.header-icons{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:30px;
+    margin:15px 0;
+}
+
+.opening-icon{
+    font-size:75px;
+    animation:bounce 2s infinite;
+}
+
+.incense-icon{
+    font-size:95px;
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes bounce{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-12px);
+    }
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-8px);
+    }
+}
+
+.header h1{
+    font-size:42px;
+    font-weight:900;
+    margin-bottom:10px;
+}
+
+.header p{
+    font-size:22px;
+    color:#fff7d6;
+}
+
+/* صندوق المعلومات */
+.info-box{
+    background:rgba(60,35,12,.75);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,215,100,.25);
+    padding:30px;
+    border-radius:25px;
+    line-height:2.2;
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+.highlight{
+    color:#f7d57b;
+    font-weight:bold;
+}
+
+/* الكروت */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:
+    linear-gradient(
+    145deg,
+    rgba(124,74,20,.75),
+    rgba(55,33,10,.95));
+    border-radius:25px;
+    padding:30px;
+    border:1px solid rgba(255,215,100,.25);
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 25px rgba(247,213,123,.35);
+}
+
+.card h2{
+    color:#f7d57b;
+    margin-bottom:18px;
+    font-size:28px;
+}
+
+.card p{
+    font-size:18px;
+    margin:10px 0;
+}
+
+/* الأقسام */
+.section{
+    margin-top:30px;
+    background:rgba(60,35,12,.75);
+    border:1px solid rgba(255,215,100,.20);
+    padding:30px;
+    border-radius:25px;
+}
+
+.section h2{
+    color:#f7d57b;
+    margin-bottom:18px;
+    font-size:30px;
+}
+
+.section p{
+    font-size:20px;
+    line-height:2;
+}
+
+/* زر الموقع */
+.location{
+    margin-top:35px;
+    text-align:center;
+}
+
+.location a{
+    display:inline-block;
+    background:
+    linear-gradient(
+    135deg,
+    #f7d57b,
+    #d99a1c);
+    color:#2b1a06;
+    text-decoration:none;
+    padding:18px 45px;
+    border-radius:50px;
+    font-size:22px;
+    font-weight:bold;
+    transition:.4s;
+}
+
+.location a:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 30px rgba(247,213,123,.6);
+}
+
+/* الفوتر */
+.footer{
+    text-align:center;
+    margin-top:45px;
+    font-size:24px;
+    color:#f7d57b;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- الهيدر -->
+    <div class="header">
+
+        <div class="header-icons">
+            <span class="opening-icon">🎉</span>
+        </div>
+
+        <h1>افتتاح فرع دومة الجندل - طريق الملك عبدالعزيز</h1>
+
+        <p>منطقة الجوف – المملكة العربية السعودية</p>
+
+    </div>
+
+    <!-- المعلومات -->
+    <div class="info-box">
+
+        <p>السادة / المحترمين</p>
+
+        <p>تحية طيبة وبعد ،،،،</p>
+
+        <p>
+            نحيط علم سيادتكم بأنه تم بحمد الله تعالى افتتاح
+            <span class="highlight">فرع دومة الجندل - طريق الملك عبدالعزيز</span>
+        </p>
+
+        <p>
+            🏢 كود الفرع:
+            <span class="highlight">1510</span>
+        </p>
+
+        <p>
+            📅 تاريخ الافتتاح:
+            <span class="highlight">20 / 05 / 2026 م</span>
+        </p>
+
+        <p>
+            سائلين المولى عز وجل دوام التوفيق والنجاح.
+        </p>
+
+    </div>
+
+    <!-- بيانات الموظفين -->
+    <div class="cards">
+
+        <div class="card">
+            <h2>👤 أمين العهدة</h2>
+            <p>الاسم: اسلام محمد السعدي</p>
+            <p>🆔 الرقم الوظيفي: 13467</p>
+            <p>📞 رقم الجوال: 0566289044</p>
+        </div>
+
+        <div class="card">
+            <h2>⭐ مشرف الفرع</h2>
+            <p>الاسم: عمرو هشام محمد</p>
+            <p>🆔 الرقم الوظيفي: 8043</p>
+            <p>📞 رقم جوال المشرف: 0581476266</p>
+        </div>
+
+    </div>
+
+    <!-- عنوان الفرع -->
+    <div class="section">
+        <h2>📍 عنوان الفرع</h2>
+        <p>
+            المملكة العربية السعودية - منطقة الجوف - دومة الجندل
+        </p>
+    </div>
+
+    <!-- مواعيد العمل -->
+    <div class="section">
+        <h2>🕒 مواعيد العمل</h2>
+
+        <p>
+            📌 من السبت إلى الخميس:
+            من 09:00 صباحاً إلى 12:00 منتصف الليل
+        </p>
+
+        <p>
+            📌 يوم الجمعة:
+            من 01:00 مساءً إلى 12:00 منتصف الليل
+        </p>
+    </div>
+
+    <!-- الموقع -->
+    <div class="location">
+        <a href="https://maps.app.goo.gl/wUzjowiuTvVRm2rx9?g_st=iw" target="_blank">
+            📍 اضغط هنا للوصول إلى الفرع
+        </a>
+    </div>
+
+    <!-- الفوتر -->
+    <div class="footer">
+        ✨ وتفضلوا بقبول فائق الاحترام والتقدير ✨
+    </div>
+
+</div>
+
+</body>
+</html>
